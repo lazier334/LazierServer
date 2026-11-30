@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>temp.md</title>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+    <style>
+        /* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+        /*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+        body {
+            font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+            font-size: var(--vscode-markdown-font-size, 14px);
+            padding: 0 26px;
+            line-height: var(--vscode-markdown-line-height, 22px);
+            word-wrap: break-word;
+        }
+
+        #code-csp-warning {
+            position: fixed;
+            top: 0;
+            right: 0;
+            color: white;
+            margin: 16px;
+            text-align: center;
+            font-size: 12px;
+            font-family: sans-serif;
+            background-color: #444444;
+            cursor: pointer;
+            padding: 6px;
+            box-shadow: 1px 1px 1px rgba(0, 0, 0, .25);
+        }
+
+        #code-csp-warning:hover {
+            text-decoration: none;
+            background-color: #007acc;
+            box-shadow: 2px 2px 2px rgba(0, 0, 0, .25);
+        }
+
+        body.scrollBeyondLastLine {
+            margin-bottom: calc(100vh - 22px);
+        }
+
+        body.showEditorSelection .code-line {
+            position: relative;
+        }
+
+        body.showEditorSelection .code-active-line:before,
+        body.showEditorSelection .code-line:hover:before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: -12px;
+            height: 100%;
+        }
+
+        body.showEditorSelection li.code-active-line:before,
+        body.showEditorSelection li.code-line:hover:before {
+            left: -30px;
+        }
+
+        .vscode-light.showEditorSelection .code-active-line:before {
+            border-left: 3px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .vscode-light.showEditorSelection .code-line:hover:before {
+            border-left: 3px solid rgba(0, 0, 0, 0.40);
+        }
+
+        .vscode-light.showEditorSelection .code-line .code-line:hover:before {
+            border-left: none;
+        }
+
+        .vscode-dark.showEditorSelection .code-active-line:before {
+            border-left: 3px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .vscode-dark.showEditorSelection .code-line:hover:before {
+            border-left: 3px solid rgba(255, 255, 255, 0.60);
+        }
+
+        .vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+            border-left: none;
+        }
+
+        .vscode-high-contrast.showEditorSelection .code-active-line:before {
+            border-left: 3px solid rgba(255, 160, 0, 0.7);
+        }
+
+        .vscode-high-contrast.showEditorSelection .code-line:hover:before {
+            border-left: 3px solid rgba(255, 160, 0, 1);
+        }
+
+        .vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+            border-left: none;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 1px solid -webkit-focus-ring-color;
+            outline-offset: -1px;
+        }
+
+        hr {
+            border: 0;
+            height: 2px;
+            border-bottom: 2px solid;
+        }
+
+        h1 {
+            padding-bottom: 0.3em;
+            line-height: 1.2;
+            border-bottom-width: 1px;
+            border-bottom-style: solid;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: normal;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        table>thead>tr>th {
+            text-align: left;
+            border-bottom: 1px solid;
+        }
+
+        table>thead>tr>th,
+        table>thead>tr>td,
+        table>tbody>tr>th,
+        table>tbody>tr>td {
+            padding: 5px 10px;
+        }
+
+        table>tbody>tr+tr>td {
+            border-top: 1px solid;
+        }
+
+        blockquote {
+            margin: 0 7px 0 5px;
+            padding: 0 16px 0 10px;
+            border-left-width: 5px;
+            border-left-style: solid;
+        }
+
+        code {
+            font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+            font-size: 1em;
+            line-height: 1.357em;
+        }
+
+        body.wordWrap pre {
+            white-space: pre-wrap;
+        }
+
+        pre:not(.hljs),
+        pre.hljs code>div {
+            padding: 16px;
+            border-radius: 3px;
+            overflow: auto;
+        }
+
+        pre code {
+            color: var(--vscode-editor-foreground);
+            tab-size: 4;
+        }
+
+        /** Theming */
+
+        .vscode-light pre {
+            background-color: rgba(220, 220, 220, 0.4);
+        }
+
+        .vscode-dark pre {
+            background-color: rgba(10, 10, 10, 0.4);
+        }
+
+        .vscode-high-contrast pre {
+            background-color: rgb(0, 0, 0);
+        }
+
+        .vscode-high-contrast h1 {
+            border-color: rgb(0, 0, 0);
+        }
+
+        .vscode-light table>thead>tr>th {
+            border-color: rgba(0, 0, 0, 0.69);
+        }
+
+        .vscode-dark table>thead>tr>th {
+            border-color: rgba(255, 255, 255, 0.69);
+        }
+
+        .vscode-light h1,
+        .vscode-light hr,
+        .vscode-light table>tbody>tr+tr>td {
+            border-color: rgba(0, 0, 0, 0.18);
+        }
+
+        .vscode-dark h1,
+        .vscode-dark hr,
+        .vscode-dark table>tbody>tr+tr>td {
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+    </style>
+
+    <style>
+        /* Tomorrow Theme */
+        /* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+        /* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+        /* Tomorrow Comment */
+        .hljs-comment,
+        .hljs-quote {
+            color: #8e908c;
+        }
+
+        /* Tomorrow Red */
+        .hljs-variable,
+        .hljs-template-variable,
+        .hljs-tag,
+        .hljs-name,
+        .hljs-selector-id,
+        .hljs-selector-class,
+        .hljs-regexp,
+        .hljs-deletion {
+            color: #c82829;
+        }
+
+        /* Tomorrow Orange */
+        .hljs-number,
+        .hljs-built_in,
+        .hljs-builtin-name,
+        .hljs-literal,
+        .hljs-type,
+        .hljs-params,
+        .hljs-meta,
+        .hljs-link {
+            color: #f5871f;
+        }
+
+        /* Tomorrow Yellow */
+        .hljs-attribute {
+            color: #eab700;
+        }
+
+        /* Tomorrow Green */
+        .hljs-string,
+        .hljs-symbol,
+        .hljs-bullet,
+        .hljs-addition {
+            color: #718c00;
+        }
+
+        /* Tomorrow Blue */
+        .hljs-title,
+        .hljs-section {
+            color: #4271ae;
+        }
+
+        /* Tomorrow Purple */
+        .hljs-keyword,
+        .hljs-selector-tag {
+            color: #8959a8;
+        }
+
+        .hljs {
+            display: block;
+            overflow-x: auto;
+            color: #4d4d4c;
+            padding: 0.5em;
+        }
+
+        .hljs-emphasis {
+            font-style: italic;
+        }
+
+        .hljs-strong {
+            font-weight: bold;
+        }
+    </style>
+
+    <style>
+        /*
+ * Markdown PDF CSS
+ */
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+            padding: 0 12px;
+        }
+
+        pre {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            border-radius: 3px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+        }
+
+        pre:not(.hljs) {
+            padding: 23px;
+            line-height: 19px;
+        }
+
+        blockquote {
+            background: rgba(127, 127, 127, 0.1);
+            border-color: rgba(0, 122, 204, 0.5);
+        }
+
+        .emoji {
+            height: 1.4em;
+        }
+
+        code {
+            font-size: 14px;
+            line-height: 19px;
+        }
+
+        /* for inline code */
+        :not(pre):not(.hljs)>code {
+            color: #C9AE75;
+            /* Change the old color so it seems less like an error */
+            font-size: inherit;
+        }
+
+        /* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+        .page {
+            page-break-after: always;
+        }
+    </style>
+
+    <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+
+<body>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+                ? 'dark'
+                : 'default'
+        });
+    </script>
+    <h1 id="使用-pymobiledevice3-来调试-safari浏览器">使用 pymobiledevice3 来调试 Safari浏览器</h1>
+    <h3 id="-第一步安装-pymobiledevice3">📦 第一步：安装 pymobiledevice3</h3>
+    <pre class="hljs"><code><div><span class="hljs-comment"># 在 PowerShell 或 CMD 中运行</span>
+python <span class="hljs-literal">-m</span> pip install <span class="hljs-literal">-U</span> pymobiledevice3
+</div></code></pre>
+    <h3 id="️-第二步处理-windows-的前置依赖-安装-apple-mobile-device-service-驱动">⚙️ 第二步：处理 Windows 的前置依赖 (安装
+        <code>Apple Mobile Device Service</code> 驱动)
+    </h3>
+    <p>这是 Windows 用户特有的一步，<code>pymobiledevice3</code> 依赖苹果官方的驱动服务来识别设备。</p>
+    <ol>
+        <li><strong>必须安装经典版 iTunes</strong>：去苹果官网下载<strong>经典版 iTunes</strong>（<code>.exe</code> 安装包）并安装。它会一并安装
+            <code>pymobiledevice3</code> 所需的 <strong>Apple Mobile Device Service</strong>。
+        </li>
+        <li><strong>避开 Microsoft Store 版本</strong>：<strong>不要</strong>使用 Microsoft Store 里的“Apple
+            Devices”应用。官方文档明确指出，Store 版本的服务无法通过 Wi-Fi 发现设备，会导致 <code>usbmux list</code> 命令找不到你的 iPhone。</li>
+    </ol>
+    <h3 id="-第三步准备-iphone-与连接测试">📱 第三步：准备 iPhone 与连接测试</h3>
+    <ol>
+        <li><strong>开启 Web 检查器</strong>：在 iPhone 上，路径通常是 <strong>设置 → Safari浏览器 → 高级 → 网页检查器</strong>。在 iOS 18+ 上可能变为
+            <strong>设置 → App → Safari → 高级</strong>。
+        </li>
+        <li><strong>连接并信任</strong>：用 USB 连接 iPhone 和电脑，在手机上点击“<strong>信任</strong>”。</li>
+        <li><strong>验证连接</strong>：在命令行运行以下命令，如果列表中出现了你的设备名称或 UDID，说明底层通信已经打通。
+            <pre class="hljs"><code><div>pymobiledevice3 usbmux list
+</div></code></pre>
+        </li>
+    </ol>
+    <h3 id="-第四步启动调试服务根据-ios-版本选择">🚀 第四步：启动调试服务（根据 iOS 版本选择）</h3>
+    <p><code>pymobiledevice3</code> 在 iOS 17 上引入了一个重要的变化，你需要根据自己的系统版本决定启动方式。</p>
+    <h4 id="情况-aios-174-及更高版本推荐无需额外操作">情况 A：iOS 17.4 及更高版本（推荐，无需额外操作）</h4>
+    <p>从 iOS 17.4 开始，<code>pymobiledevice3</code> 默认会<strong>自动建立一个用户态隧道</strong>，不需要管理员权限，也不需要手动启动任何服务。直接运行调试命令即可。</p>
+    <h4 id="情况-bios-170---1731需要手动启动隧道服务">情况 B：iOS 17.0 - 17.3.1（需要手动启动隧道服务）</h4>
+    <p>这几个早期的 iOS 17 版本，在 Windows 上必须手动启动一个 <code>tunneld</code> 服务来桥接开发者服务。你需要<strong>以管理员身份</strong>打开一个新的 PowerShell
+        窗口，并保持它运行：</p>
+    <pre class="hljs"><code><div><span class="hljs-comment"># 以管理员身份打开新的 PowerShell 窗口，运行并保持</span>
+python <span class="hljs-literal">-m</span> pymobiledevice3 remote tunneld
+</div></code></pre>
+    <blockquote>
+        <p><strong>注意</strong>：如果你使用的是 iOS 16 或更早版本，则不需要隧道服务，可以直接跳到下一步。</p>
+    </blockquote>
+    <h3 id="️-第五步连接-chrome-devtools-进行调试">🖥️ 第五步：连接 Chrome DevTools 进行调试</h3>
+    <p>保持 iPhone 的 Safari 打开你想要调试的页面。然后，在命令行中启动 CDP 桥接服务：</p>
+    <pre class="hljs"><code><div>pymobiledevice3 webinspector cdp
+</div></code></pre>
+    <p>这个命令会在本地 <code>127.0.0.1:9222</code> 启动一个服务。<strong>官方特别建议</strong>：不要通过 <code>chrome://inspect</code> 连接，而是直接在
+        Chrome 浏览器中访问下面的地址，这样可以避免在 Console 输出频繁时可能出现的死锁问题：</p>
+    <blockquote>
+        <p><strong>http://127.0.0.1:9222/</strong></p>
+    </blockquote>
+    <p>访问后，你会看到一个列出当前 Safari 所有可调试页面的界面，点击你的目标页面，就会打开熟悉的 Chrome DevTools，断点、Console、网络分析等功能都可以正常使用。</p>
+    <h3 id="-补充与排错">💡 补充与排错</h3>
+    <ul>
+        <li><strong>轻量级 JS Shell</strong>：如果只想快速执行几行 JS 或查看 <code>console.log</code>，不想启动完整的 DevTools，可以运行
+            <code>pymobiledevice3 webinspector js-shell</code>，直接在终端里与页面交互。
+        </li>
+        <li><strong>常见错误 <code>InvalidServiceError</code></strong>：如果在 iOS 17+ 设备上遇到此错误，通常是因为 <code>tunneld</code>
+            服务没有运行。请参考<strong>第四步的情况 B</strong>，以管理员权限启动它。</li>
+        <li><strong>自动化调试</strong>：如果你需要将调试集成到 Playwright 或 Puppeteer 脚本中，可以使用
+            <code>pymobiledevice3 webinspector cdp --port &lt;你的端口&gt;</code>，然后在脚本中通过
+            <code>chromium.connectOverCDP('http://127.0.0.1:&lt;端口&gt;')</code> 来连接。
+        </li>
+    </ul>
+
+</body>
+
+</html>

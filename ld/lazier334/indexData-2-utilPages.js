@@ -68,11 +68,15 @@ export default createIndexData(async function indexDataDemo(arr) {
                         },
                         {
                             text: "wk调试命令",
-                            url: "#ios浏览器调试协议的启动node模块的命令: remotedebug_ios_webkit_adapter --port 9000 安装主程序的命令: scoop install ios-webkit-debug-proxy"
+                            url: "#启动调试命令: pymobiledevice3 webinspector cdp 安装命令: python -m pip install -U pymobiledevice3"
+                        },
+                        {
+                            text: "inspect页面",
+                            url: "chrome://inspect/#devices"
                         },
                         {
                             text: "wk调试教程",
-                            url: "https://www.cnblogs.com/zhubayi/articles/19343866"
+                            url: "/在windows上调试safari浏览器.html"
                         }
                     ],
                 },
