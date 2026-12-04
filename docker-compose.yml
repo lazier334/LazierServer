@@ -4,8 +4,8 @@ services:
     container_name: LazierServer
     restart: unless-stopped
     ports:
+      - "3343:3343"
       - "3344:3344"
-      - "3345:3345"
     environment:
       - NODE_ENV=production
       - TZ=Asia/Shanghai
