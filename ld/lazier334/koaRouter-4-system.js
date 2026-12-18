@@ -1,6 +1,5 @@
 import send from 'koa-send';
 import { runCmd } from './utils/util-cmd.js';
-import sysproxy from '@mihomo-party/sysproxy';
 import { createKoaRouter } from './types/index.js';
 import { restartSystem } from './libs/sys-restart.js';
 import { fs, path, config, getPluginsModule, getUtilsModule, warpKoaCtxByWeb } from './libs/index.js';
@@ -15,7 +14,13 @@ const lc = {
         /** 运行cmd命令的内容 */
         runCmds: {},
     },
-    serverInstancesPath: path.join(import.meta.dirname, 'web.index/serverInstances.json')
+    serverInstancesPath: path.join(import.meta.dirname, 'web.index/serverInstances.json'),
+    whistle: {
+        start: 'w2 start',
+        stop: 'w2 stop',
+        proxy: 'w2 proxy {domain} -x "{bypass}"',
+        closeProxy: 'w2 proxy 0',
+    }
 }
 
 /**
@@ -219,41 +224,22 @@ export default createKoaRouter(function koaRouterSystem(router) {
         }
     });
 
-    // 接口：读取搜索快捷关键词按钮数据
-    router.all('系统路由 - 开关系统代理', '/system/systemProxy', async (ctx) => {
-        /** @type {"127.0.0.1:8080"} 代理服务器地址 */
-        const open = ctx.request.query.open == 'true';
+    router.all('系统路由 - 控制whistle', '/system/whistle', async (ctx) => {
+        const action = ctx.request.query.action;
+        let command = lc.whistle[action];
         try {
-            if (open) {
-                const host = ctx.request.query.host || '127.0.0.1';
-                const port = ctx.request.query.port || '7890';
-                const bypass = ctx.request.query.bypass;
-                if (!bypass) throw new Error('参数 bypass 不合法! 示例: "*.example.com;localhost;127.*;192.168.*"');
-                // 开启代理
-                sysproxy.triggerManualProxy(true, host, parseInt(port, 10), bypass);
-                ctx.body = `已开启系统代理, 代理服务器 ${host}:${port} 跳过规则: "${bypass}"`;
+            if (command) {
+                const bypass = ctx.request.query.bypass || '';
+                command = command.replaceAll('{bypass}', bypass);
+                console.log('尝试执行命令:', command, '如果未安装whistle, 请使用命令进行全局安装:', 'npm i -g whistle');
+                let msg = await runCmd(command);
+                ctx.body = `whistle命令 ${command} 运行成功\n结果: ${msg.stdout}`;
             } else {
-                // 关闭代理
-                sysproxy.triggerManualProxy(false, '', 0, '');
-                ctx.body = `已关闭系统代理`;
+                ctx.body = `无效的指令: ${action}, 当前支持的指令列表: ${Object.keys(lc.whistle)}`;
             }
         } catch (err) {
-            let msg = `系统代理${open ? '开启' : '关闭'}失败!`;
-            console.log(msg, err);
-            ctx.body = msg + err.message;
-        }
-    });
-
-    router.all('系统路由 - 开关 whistle', '/system/whistle', async (ctx) => {
-        const open = ctx.request.query.open;
-        const command = open ? 'w2 start' : 'w2 stop';
-        try {
-            console.log('尝试执行命令:', command, '如果未安装whistle, 请使用命令进行全局安装:', 'npm i -g whistle');
-            let msg = await runCmd(command);
-            ctx.body = `${open ? '开启' : '关闭'}whistle成功\n结果: ${msg.stdout}`;
-        } catch (err) {
-            console.log(`${open ? '开启' : '关闭'}whistle失败`, err)
-            ctx.body = `${open ? '开启' : '关闭'}whistle失败, 如果未安装whistle, 请使用命令进行全局安装: npm i -g whistle\n错误信息: ${err.message}`;
+            console.log(`whistle命令 ${command} 运行失败`, err)
+            ctx.body = `whistle命令 ${command} 运行失败, 如果未安装whistle, 请使用命令进行全局安装: npm i -g whistle\n错误信息: ${err.message}`;
         }
     });
 

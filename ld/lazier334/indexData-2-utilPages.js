@@ -17,21 +17,16 @@ export default createIndexData(async function indexDataDemo(arr) {
 
     if (lc.open) {
         try {
-            // 添加 whistle 相关
-            const whistleProxyServer = '127.0.0.1:8899';
-            // 添加 whistle 相关
-            const host = '127.0.0.1';
-            const port = '8899';
             re = re.concat([
                 {
                     auth: 'admin',
                     icon: "",
                     name: "系统代理",
-                    mark: "网络 - 系统代理",
+                    mark: "网络 - 开启与关闭系统代理",
                     urls: [
                         {
-                            text: "配置并打开",
-                            url: `javascript:(${(async (host, port) => {
+                            text: "w2配置并代理",
+                            url: `javascript:(${(async () => {
                                 try {
                                     const bypassKey = 'bypass';
                                     let bypass = localStorage.getItem(bypassKey);
@@ -41,33 +36,33 @@ export default createIndexData(async function indexDataDemo(arr) {
                                         cancelButtonText: '取消',
                                         inputValue: bypass
                                     });
-                                    localStorage.setItem(bypassKey, value)
+                                    localStorage.setItem(bypassKey, value);
                                     bypass = value;
-                                    this.openUrl(`/system/systemProxy?openApi=true&open=true&host=${host}&port=${port}&bypass=${bypass}`)
+                                    this.openUrl(`/system/whistle?action=proxy&bypass=${bypass}`);
                                 } catch (err) {
-                                    console.log('已取消', err)
+                                    console.log('已取消', err);
                                 }
-                            }).toString()})('${host}','${port}')`
+                            }).toString()})()`
                         },
                         {
-                            text: "直接打开",
-                            url: `javascript:(${((host, port) => {
+                            text: "w2直接代理",
+                            url: `javascript:(${(() => {
                                 try {
                                     const bypassKey = 'bypass';
                                     let bypass = localStorage.getItem(bypassKey);
                                     if (bypass == null) bypass = '*.example.com;localhost;127.*;192.168.*;10.*;172.16.*;172.17.*;172.18.*;172.19.*;172.20.*;172.21.*;172.22.*;172.23.*;172.24.*;172.25.*;172.26.*;172.27.*;172.28.*;172.29.*;172.30.*;172.31.*';
-                                    this.openUrl(`/system/systemProxy?openApi=true&open=true&host=${host}&port=${port}&bypass=${bypass}`)
+                                    this.openUrl(`/system/whistle?action=proxy&bypass=${bypass}`)
                                 } catch (err) {
                                     console.log('已取消', err)
                                 }
-                            }).toString()})('${host}','${port}')`
+                            }).toString()})()`
                         },
                         {
-                            text: "关闭",
-                            url: "/system/systemProxy?openApi=true"
+                            text: "w2关闭代理",
+                            url: `/system/whistle?action=closeProxy`
                         },
                         {
-                            text: "wk调试命令",
+                            text: "ios的wk调试命令",
                             url: "#启动调试命令: pymobiledevice3 webinspector cdp 安装命令: python -m pip install -U pymobiledevice3"
                         },
                         {
@@ -75,7 +70,7 @@ export default createIndexData(async function indexDataDemo(arr) {
                             url: "chrome://inspect/#devices"
                         },
                         {
-                            text: "wk调试教程",
+                            text: "ios的wk调试教程",
                             url: "/在windows上调试safari浏览器.html"
                         }
                     ],
@@ -96,7 +91,12 @@ export default createIndexData(async function indexDataDemo(arr) {
                         },
                         {
                             text: "Whistle 主页",
-                            url: `http://${host}:${port}`
+                            url: `javascript:(${(async (port) => {
+                            let url = new URL(location.origin);
+                            url.port = port;
+                            url.protocol = 'http:';
+                            this.openUrl(url.href);
+                        }).toString()})(8899)`
                         },
                         {
                             text: "Rules-外部代理",
